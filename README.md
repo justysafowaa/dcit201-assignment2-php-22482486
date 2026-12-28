@@ -30,7 +30,18 @@ Caught expected error: Student ID cannot be empty.
 ### Question 2 Output
 
 ```text
-[Paste actual output from: php q2-inheritance/index.php]
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-15
+Fresh Milk 1L (FD-002) - GHS 28.00 | Expires: 2026-10-01
+Electric Kettle (EL-010) - GHS 250.00 | Warranty: 12 months
+Pixel 9a (SP-101) - GHS 4800.00 | Warranty: 24 months | Storage: 256GB
+Rice expired? No
+Milk expired? Yes
+Phone after 10% discount: Pixel 9a (SP-101) - GHS 4320.00 | Warranty: 24 months | Storage: 256GB
+phone instanceof SmartPhone: true
+phone instanceof ElectronicItem: true
+phone instanceof Product: true
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
 ```
 
 ### Question 3 Output
@@ -58,7 +69,9 @@ Caught expected error: Student ID cannot be empty.
 - **Overriding `getSku()` in `FoodItem`:**
 
 ```text
-[Paste the exact fatal error message you got when testing the override]
+git add q2-inheritance/ README.md
+git commit -m "Complete Q2 inheritance, override test, and README documentation"
+git push
 ```
 
   - **Explanation:** Marking `getSku()` as `final` on `Product` prevents subclasses from replacing that method so its contract and behavior stay consistent across the hierarchy.
