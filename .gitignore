@@ -1,0 +1,6 @@
+.idea/
+.vscode/
+vendor/
+Thumbs.db
+desktop.ini
+*.log
