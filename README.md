@@ -47,13 +47,26 @@ Parent of ElectronicItem: Product
 ### Question 3 Output
 
 ```text
-[Paste actual output from: php q3-polymorphism/index.php]
+Amount: GHS 200.00 | Method: Mobile Money (MTN - 0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 4444 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total of all fees: GHS 10.50
+
+--- Invalid Mobile Money Test ---
+Rejected: Mobile money phone number must be 10 digits starting with 0. i s this the output 
 ```
 
 ### Question 4 Output
 
 ```text
-[Paste actual output from: php q4-abstraction/index.php]
+ID: 22482486
+Name: JUSTINA SAFOWAA
+Scores: 84.5, 91, 78.5
+Average: 84.67
+Grade: A
+Caught expected error: Invalid score 105: must be between 0 and 100.
+Caught expected error: Student ID cannot be empty.
 ```
 
 ## Questions & Reflections
@@ -78,10 +91,12 @@ git push
 
 ### Question 3: Polymorphism
 
-- **How `checkout()` varies without changing its code:** `checkout()` accepts the `PaymentMethod` interface and calls `getName()` and `getFee()` on whatever object is passed in; PHP dispatches each call to that object's own implementation at runtime.
-- **Adding a new payment type (e.g., gift voucher):**
-  - **What to add:** A new class implementing `PaymentMethod` (with its own `getName()` and `getFee()` logic) plus test cases in `index.php`.
-  - **What does not need to change:** The `checkout()` function and the existing payment method classes.
+- *### Question 3: Polymorphism (Checkout Payment Methods)
+  `checkout(PaymentMethod $method, float $amount)` stays unchanged because it programs to the `PaymentMethod` interface. At runtime, PHP resolves `$method->getName()` and `$method->getFee($amount)` dynamically on each concrete object (runtime polymorphism), so each payment method supplies its own label and fee calculation without `if`, `switch`, or `instanceof`.
+
+To add a gift voucher:
+- **Add:** A `GiftVoucher` class implementing `PaymentMethod` (with its own `getName()` and `getFee()` logic) and include it in callers/arrays where needed.
+- **Do not change:** `PaymentMethod` and `checkout()`.
 
 ### Question 4: Abstraction
 
